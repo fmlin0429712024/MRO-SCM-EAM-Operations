@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "asset.schema.json",
+  "title": "Asset",
+  "description": "Asset master record — simplified Maximo ASSET object with AI condition extension",
+  "type": "object",
+  "required": ["asset_id", "description", "status", "asset_class", "site_id"],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "description": "Unique asset identifier (Maximo ASSETNUM)",
+      "example": "TRUCK-0042"
+    },
+    "description": {
+      "type": "string",
+      "example": "2021 Freightliner Cascadia - Unit 42"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["OPERATING", "DECOMMISSIONED", "IN_REPAIR", "STANDBY"],
+      "example": "OPERATING"
+    },
+    "asset_class": {
+      "type": "string",
+      "description": "Asset classification (Maximo CLASSSTRUCTURE)",
+      "example": "VEHICLE-HEAVY-TRUCK"
+    },
+    "asset_type": {
+      "type": "string",
+      "enum": ["IT", "PRODUCTION", "FLEET", "FACILITY", "OTHER"],
+      "example": "FLEET"
+    },
+    "site_id": {
+      "type": "string",
+      "description": "Owning site / operating location",
+      "example": "SITE-CHICAGO"
+    },
+    "location": {
+      "type": "string",
+      "description": "Physical location code within site",
+      "example": "YARD-A"
+    },
+    "manufacturer": { "type": "string", "example": "Freightliner" },
+    "model": { "type": "string", "example": "Cascadia 126" },
+    "serial_number": { "type": "string", "example": "SN-1FUJG4CG0MLHX0042" },
+    "install_date": { "type": "string", "format": "date", "example": "2021-03-15" },
+    "warranty_expiry": { "type": "string", "format": "date", "example": "2024-03-15" },
+    "odometer_miles": { "type": "number", "example": 187450 },
+    "condition_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "AI/IoT-derived health score. 100 = fully healthy. Extension field, not native Maximo.",
+      "example": 72
+    },
+    "failure_probability_30d": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Predicted probability of failure within 30 days. AI-derived.",
+      "example": 0.18
+    },
+    "criticality": {
+      "type": "string",
+      "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+      "description": "Business criticality classification",
+      "example": "HIGH"
+    },
+    "parent_asset_id": {
+      "type": "string",
+      "description": "Parent asset for hierarchical assets (e.g., engine within truck)",
+      "example": null
+    }
+  },
+  "_example": {
+    "asset_id": "TRUCK-0042",
+    "description": "2021 Freightliner Cascadia - Unit 42",
+    "status": "OPERATING",
+    "asset_class": "VEHICLE-HEAVY-TRUCK",
+    "asset_type": "FLEET",
+    "site_id": "SITE-CHICAGO",
+    "location": "YARD-A",
+    "manufacturer": "Freightliner",
+    "model": "Cascadia 126",
+    "serial_number": "SN-1FUJG4CG0MLHX0042",
+    "install_date": "2021-03-15",
+    "warranty_expiry": "2024-03-15",
+    "odometer_miles": 187450,
+    "condition_score": 72,
+    "failure_probability_30d": 0.18,
+    "criticality": "HIGH",
+    "parent_asset_id": null
+  }
+}

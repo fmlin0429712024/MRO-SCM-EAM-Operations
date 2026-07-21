@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pm-schedule.schema.json",
+  "title": "PMSchedule",
+  "description": "Preventive maintenance schedule — simplified Maximo PM object",
+  "type": "object",
+  "required": ["pm_id", "asset_id", "frequency_type", "frequency_value"],
+  "properties": {
+    "pm_id": { "type": "string", "example": "PM-BRAKE-INSPECT-42" },
+    "asset_id": { "type": "string", "example": "TRUCK-0042" },
+    "asset_class": { "type": "string", "example": "VEHICLE-HEAVY-TRUCK" },
+    "description": { "type": "string", "example": "Brake system inspection - every 15,000 miles" },
+    "frequency_type": {
+      "type": "string",
+      "enum": ["CALENDAR", "METER", "CALENDAR_OR_METER"],
+      "example": "METER"
+    },
+    "frequency_value": {
+      "type": "number",
+      "description": "Calendar days or meter units depending on frequency_type",
+      "example": 15000
+    },
+    "meter_type": {
+      "type": "string",
+      "enum": ["MILES", "HOURS", "CYCLES", null],
+      "example": "MILES"
+    },
+    "last_pm_date": { "type": "string", "format": "date", "example": "2024-06-01" },
+    "last_pm_meter": { "type": "number", "example": 172000 },
+    "next_due_date": { "type": "string", "format": "date", "example": "2024-09-30" },
+    "next_due_meter": { "type": "number", "example": 187000 },
+    "overdue": { "type": "boolean", "example": false },
+    "lead_time_days": {
+      "type": "integer",
+      "description": "Days before due date to generate work order",
+      "example": 7
+    },
+    "planned_parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": { "type": "string" },
+          "qty": { "type": "number" },
+          "uom": { "type": "string" }
+        }
+      }
+    }
+  },
+  "_example": {
+    "pm_id": "PM-BRAKE-INSPECT-42",
+    "asset_id": "TRUCK-0042",
+    "asset_class": "VEHICLE-HEAVY-TRUCK",
+    "description": "Brake system inspection - every 15,000 miles",
+    "frequency_type": "METER",
+    "frequency_value": 15000,
+    "meter_type": "MILES",
+    "last_pm_date": "2024-06-01",
+    "last_pm_meter": 172000,
+    "next_due_date": "2024-09-30",
+    "next_due_meter": 187000,
+    "overdue": false,
+    "lead_time_days": 7,
+    "planned_parts": [
+      { "item_id": "BRAKE-PAD-FR-42", "qty": 4, "uom": "EA" },
+      { "item_id": "BRAKE-FLUID-DOT4", "qty": 1, "uom": "QT" }
+    ]
+  }
+}

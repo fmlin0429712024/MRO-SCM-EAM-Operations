@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "stock-balance.schema.json",
+  "title": "StockBalance",
+  "description": "Per-storeroom inventory balance — simplified Maximo INVBALANCES",
+  "type": "object",
+  "required": ["item_id", "storeroom_id", "site_id", "qty_on_hand"],
+  "properties": {
+    "item_id": { "type": "string", "example": "BRAKE-PAD-FR-42" },
+    "storeroom_id": { "type": "string", "example": "STORE-CHI-01" },
+    "site_id": { "type": "string", "example": "SITE-CHICAGO" },
+    "qty_on_hand": { "type": "number", "example": 14 },
+    "qty_reserved": {
+      "type": "number",
+      "description": "Qty reserved for approved/in-progress work orders",
+      "example": 4
+    },
+    "qty_available": {
+      "type": "number",
+      "description": "qty_on_hand - qty_reserved",
+      "example": 10
+    },
+    "qty_on_order": {
+      "type": "number",
+      "description": "Qty on open approved purchase orders",
+      "example": 20
+    },
+    "min_qty": {
+      "type": "number",
+      "description": "Reorder trigger (Maximo MINLEVEL)",
+      "example": 12
+    },
+    "max_qty": {
+      "type": "number",
+      "description": "Target order-up-to level (Maximo MAXLEVEL)",
+      "example": 40
+    },
+    "reorder_point": {
+      "type": "number",
+      "description": "Qty at which a requisition is triggered (may differ from min_qty)",
+      "example": 15
+    },
+    "economic_order_qty": { "type": "number", "example": 24 },
+    "last_issue_date": { "type": "string", "format": "date", "example": "2024-09-10" },
+    "last_receipt_date": { "type": "string", "format": "date", "example": "2024-08-20" },
+    "ai_reorder_recommended": {
+      "type": "boolean",
+      "description": "Flag set by UC-01 fusion skill when AI recommends reorder independent of static min/max trigger",
+      "example": true
+    },
+    "ai_recommended_qty": {
+      "type": "number",
+      "description": "AI-suggested order quantity from UC-01. null if no AI recommendation.",
+      "example": 30
+    }
+  },
+  "_example": {
+    "item_id": "BRAKE-PAD-FR-42",
+    "storeroom_id": "STORE-CHI-01",
+    "site_id": "SITE-CHICAGO",
+    "qty_on_hand": 14,
+    "qty_reserved": 4,
+    "qty_available": 10,
+    "qty_on_order": 20,
+    "min_qty": 12,
+    "max_qty": 40,
+    "reorder_point": 15,
+    "economic_order_qty": 24,
+    "last_issue_date": "2024-09-10",
+    "last_receipt_date": "2024-08-20",
+    "ai_reorder_recommended": true,
+    "ai_recommended_qty": 30
+  }
+}

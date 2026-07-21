@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "purchase-requisition.schema.json",
+  "title": "PurchaseRequisition",
+  "description": "Purchase requisition header + line — simplified Maximo PR/PRLINE",
+  "type": "object",
+  "required": ["pr_id", "status", "site_id", "lines"],
+  "properties": {
+    "pr_id": { "type": "string", "example": "PR-2024-00441" },
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "WAPPR", "APPR", "COMPLETE", "CAN"],
+      "description": "DRAFT = AI-generated, awaiting human review; WAPPR = submitted for approval",
+      "example": "WAPPR"
+    },
+    "site_id": { "type": "string", "example": "SITE-CHICAGO" },
+    "storeroom_id": { "type": "string", "example": "STORE-CHI-01" },
+    "requester_id": { "type": "string", "example": "AI-INVENTORY-AGENT" },
+    "created_date": { "type": "string", "format": "date-time" },
+    "required_date": { "type": "string", "format": "date" },
+    "ai_generated": {
+      "type": "boolean",
+      "description": "True if created by the AI replenishment skill (UC-01)",
+      "example": true
+    },
+    "ai_confidence_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence score from AI recommendation. null for manually created PRs.",
+      "example": 0.87
+    },
+    "ai_rationale": {
+      "type": "string",
+      "description": "Human-readable rationale from AI layer",
+      "example": "Fused demand signal: 24 units predicted in 30d (predictive maintenance), 10 units available, lead time 14d. Reorder now to avoid stockout by 2024-10-05."
+    },
+    "total_estimated_cost": { "type": "number", "example": 1212.50 },
+    "currency": { "type": "string", "example": "USD" },
+    "approval_required": { "type": "boolean", "example": true },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["line_no", "item_id", "qty_ordered", "supplier_id"],
+        "properties": {
+          "line_no": { "type": "integer", "example": 1 },
+          "item_id": { "type": "string", "example": "BRAKE-PAD-FR-42" },
+          "description": { "type": "string", "example": "Brake Pad, Front Axle, Freightliner Cascadia" },
+          "qty_ordered": { "type": "number", "example": 25 },
+          "uom": { "type": "string", "example": "EA" },
+          "unit_cost": { "type": "number", "example": 48.50 },
+          "line_total": { "type": "number", "example": 1212.50 },
+          "supplier_id": { "type": "string", "example": "SUPP-AUTOPART-01" },
+          "supplier_lead_time_days": { "type": "integer", "example": 14 },
+          "urgency_flag": { "type": "boolean", "example": false }
+        }
+      }
+    }
+  },
+  "_example": {
+    "pr_id": "PR-2024-00441",
+    "status": "WAPPR",
+    "site_id": "SITE-CHICAGO",
+    "storeroom_id": "STORE-CHI-01",
+    "requester_id": "AI-INVENTORY-AGENT",
+    "created_date": "2024-09-12T09:15:00Z",
+    "required_date": "2024-09-26",
+    "ai_generated": true,
+    "ai_confidence_score": 0.87,
+    "ai_rationale": "Fused demand signal: 24 units predicted in 30d (predictive maintenance), 10 units available, lead time 14d. Reorder now to avoid stockout by 2024-10-05.",
+    "total_estimated_cost": 1212.50,
+    "currency": "USD",
+    "approval_required": true,
+    "lines": [
+      {
+        "line_no": 1,
+        "item_id": "BRAKE-PAD-FR-42",
+        "description": "Brake Pad, Front Axle, Freightliner Cascadia",
+        "qty_ordered": 25,
+        "uom": "EA",
+        "unit_cost": 48.50,
+        "line_total": 1212.50,
+        "supplier_id": "SUPP-AUTOPART-01",
+        "supplier_lead_time_days": 14,
+        "urgency_flag": false
+      }
+    ]
+  }
+}

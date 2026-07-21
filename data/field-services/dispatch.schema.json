@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dispatch.schema.json",
+  "title": "Dispatch",
+  "description": "Dispatch record linking a service request to a technician with SLA tracking",
+  "type": "object",
+  "required": ["dispatch_id", "sr_id", "technician_id", "status"],
+  "properties": {
+    "dispatch_id": { "type": "string", "example": "DISP-2024-05501-01" },
+    "sr_id": { "type": "string", "example": "SR-2024-05501" },
+    "technician_id": { "type": "string", "example": "TECH-007" },
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "ASSIGNED", "EN_ROUTE", "ON_SITE", "COMPLETED", "CANCELLED"],
+      "description": "DRAFT = AI recommendation awaiting dispatcher confirmation",
+      "example": "ASSIGNED"
+    },
+    "ai_recommended": {
+      "type": "boolean",
+      "description": "True if this dispatch was recommended by UC-06 AI skill",
+      "example": true
+    },
+    "ai_match_score": { "type": "number", "minimum": 0, "maximum": 1, "example": 0.91 },
+    "dispatched_at": { "type": "string", "format": "date-time", "example": "2024-09-12T09:20:00Z" },
+    "en_route_at": { "type": "string", "format": "date-time", "example": null },
+    "on_site_at": { "type": "string", "format": "date-time", "example": null },
+    "completed_at": { "type": "string", "format": "date-time", "example": null },
+    "estimated_travel_minutes": { "type": "number", "example": 45 },
+    "ai_eta_hours": {
+      "type": "number",
+      "description": "AI-estimated total time to resolution (travel + job). Extension field from UC-06.",
+      "example": 4.5
+    },
+    "sla_deadline": { "type": "string", "format": "date-time", "example": "2024-09-12T17:00:00Z" },
+    "sla_status": {
+      "type": "string",
+      "enum": ["ON_TRACK", "AT_RISK", "BREACHED"],
+      "example": "ON_TRACK"
+    },
+    "sla_breach_probability": { "type": "number", "minimum": 0, "maximum": 1, "example": 0.12 },
+    "parts_reserved": {
+      "type": "array",
+      "description": "Parts reserved from inventory for this dispatch",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": { "type": "string", "example": "BRAKE-PAD-FR-42" },
+          "qty": { "type": "number", "example": 4 },
+          "storeroom_id": { "type": "string", "example": "STORE-CHI-TECH-007" }
+        }
+      }
+    },
+    "parts_availability": {
+      "type": "string",
+      "enum": ["FULL", "PARTIAL", "UNAVAILABLE"],
+      "example": "FULL"
+    },
+    "resolution_notes": { "type": "string", "example": null },
+    "actual_labor_hours": { "type": "number", "example": null }
+  },
+  "_example": {
+    "dispatch_id": "DISP-2024-05501-01",
+    "sr_id": "SR-2024-05501",
+    "technician_id": "TECH-007",
+    "status": "ASSIGNED",
+    "ai_recommended": true,
+    "ai_match_score": 0.91,
+    "dispatched_at": "2024-09-12T09:20:00Z",
+    "en_route_at": null,
+    "on_site_at": null,
+    "completed_at": null,
+    "estimated_travel_minutes": 45,
+    "ai_eta_hours": 4.5,
+    "sla_deadline": "2024-09-12T17:00:00Z",
+    "sla_status": "ON_TRACK",
+    "sla_breach_probability": 0.12,
+    "parts_reserved": [
+      { "item_id": "BRAKE-PAD-FR-42", "qty": 4, "storeroom_id": "STORE-CHI-TECH-007" }
+    ],
+    "parts_availability": "FULL",
+    "resolution_notes": null,
+    "actual_labor_hours": null
+  }
+}

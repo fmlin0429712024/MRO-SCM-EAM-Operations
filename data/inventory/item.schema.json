@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "item.schema.json",
+  "title": "Item",
+  "description": "MRO item master — simplified Maximo ITEM/INVMASTER with AI demand extension",
+  "type": "object",
+  "required": ["item_id", "description", "uom", "item_type"],
+  "properties": {
+    "item_id": { "type": "string", "example": "BRAKE-PAD-FR-42" },
+    "description": { "type": "string", "example": "Brake Pad, Front Axle, Freightliner Cascadia" },
+    "uom": { "type": "string", "description": "Unit of measure", "example": "EA" },
+    "item_type": {
+      "type": "string",
+      "enum": ["ITEM", "TOOL", "MATERIAL", "SERVICE"],
+      "example": "ITEM"
+    },
+    "commodity_class": { "type": "string", "example": "BRAKE-COMPONENTS" },
+    "manufacturer_part_no": { "type": "string", "example": "MFR-68428-042" },
+    "criticality": {
+      "type": "string",
+      "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+      "description": "Operational criticality — CRITICAL items cannot be substituted",
+      "example": "HIGH"
+    },
+    "safety_stock": {
+      "type": "number",
+      "description": "Minimum stock to hold as safety buffer",
+      "example": 8
+    },
+    "shelf_life_days": {
+      "type": "integer",
+      "description": "null if no shelf life constraint",
+      "example": null
+    },
+    "hazmat_flag": { "type": "boolean", "example": false },
+    "approved_suppliers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Approved supplier IDs",
+      "example": ["SUPP-AUTOPART-01", "SUPP-FLEETPRO-03"]
+    },
+    "demand_forecast_30d": {
+      "type": "number",
+      "description": "AI-predicted demand over next 30 days. Extension field from UC-01 fusion.",
+      "example": 24
+    },
+    "last_unit_cost": { "type": "number", "example": 48.50 },
+    "currency": { "type": "string", "example": "USD" }
+  },
+  "_example": {
+    "item_id": "BRAKE-PAD-FR-42",
+    "description": "Brake Pad, Front Axle, Freightliner Cascadia",
+    "uom": "EA",
+    "item_type": "ITEM",
+    "commodity_class": "BRAKE-COMPONENTS",
+    "manufacturer_part_no": "MFR-68428-042",
+    "criticality": "HIGH",
+    "safety_stock": 8,
+    "shelf_life_days": null,
+    "hazmat_flag": false,
+    "approved_suppliers": ["SUPP-AUTOPART-01", "SUPP-FLEETPRO-03"],
+    "demand_forecast_30d": 24,
+    "last_unit_cost": 48.50,
+    "currency": "USD"
+  }
+}

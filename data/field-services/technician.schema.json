@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "technician.schema.json",
+  "title": "Technician",
+  "description": "Field technician profile — skills, certifications, availability, and current location",
+  "type": "object",
+  "required": ["technician_id", "name", "status", "home_site_id"],
+  "properties": {
+    "technician_id": { "type": "string", "example": "TECH-007" },
+    "name": { "type": "string", "example": "Maria Santos" },
+    "status": {
+      "type": "string",
+      "enum": ["AVAILABLE", "ON_JOB", "IN_TRANSIT", "OFF_DUTY", "UNAVAILABLE"],
+      "example": "AVAILABLE"
+    },
+    "home_site_id": { "type": "string", "example": "SITE-CHICAGO" },
+    "current_location": {
+      "type": "object",
+      "description": "Last known GPS coordinates",
+      "properties": {
+        "lat": { "type": "number", "example": 41.8781 },
+        "lon": { "type": "number", "example": -87.6298 },
+        "as_of": { "type": "string", "format": "date-time" }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "description": "Asset class / system certifications held by this technician",
+      "items": { "type": "string" },
+      "example": ["VEHICLE-HEAVY-TRUCK", "BRAKE-SYSTEMS", "DIESEL-ENGINE", "HVAC"]
+    },
+    "experience_years": { "type": "number", "example": 9 },
+    "active_dispatch_count": {
+      "type": "integer",
+      "description": "Number of currently open dispatches assigned",
+      "example": 0
+    },
+    "estimated_available_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this technician will next be available (null if AVAILABLE now)",
+      "example": null
+    },
+    "home_storeroom_id": {
+      "type": "string",
+      "description": "Storeroom associated with this technician's van/kit",
+      "example": "STORE-CHI-TECH-007"
+    },
+    "ai_match_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Per-request match score computed by UC-06 dispatch skill. Contextual — not stored permanently.",
+      "example": null
+    }
+  },
+  "_example": {
+    "technician_id": "TECH-007",
+    "name": "Maria Santos",
+    "status": "AVAILABLE",
+    "home_site_id": "SITE-CHICAGO",
+    "current_location": {
+      "lat": 41.8781,
+      "lon": -87.6298,
+      "as_of": "2024-09-12T09:05:00Z"
+    },
+    "certifications": ["VEHICLE-HEAVY-TRUCK", "BRAKE-SYSTEMS", "DIESEL-ENGINE", "HVAC"],
+    "experience_years": 9,
+    "active_dispatch_count": 0,
+    "estimated_available_at": null,
+    "home_storeroom_id": "STORE-CHI-TECH-007",
+    "ai_match_score": null
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "supplier.schema.json",
+  "title": "Supplier",
+  "description": "Supplier/vendor master — simplified Maximo COMPANIES with AI risk score extension",
+  "type": "object",
+  "required": ["supplier_id", "name", "status"],
+  "properties": {
+    "supplier_id": { "type": "string", "example": "SUPP-AUTOPART-01" },
+    "name": { "type": "string", "example": "AutoPart Distribution Inc." },
+    "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE", "SUSPENDED"], "example": "ACTIVE" },
+    "country": { "type": "string", "example": "US" },
+    "region": { "type": "string", "example": "MIDWEST" },
+    "contact_email": { "type": "string", "format": "email" },
+    "commodity_classes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "example": ["BRAKE-COMPONENTS", "SUSPENSION", "FILTERS"]
+    },
+    "standard_lead_time_days": {
+      "type": "integer",
+      "description": "Typical delivery lead time in days",
+      "example": 14
+    },
+    "current_lead_time_days": {
+      "type": "integer",
+      "description": "Current lead time — may differ from standard during disruptions",
+      "example": 21
+    },
+    "on_time_delivery_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Historical on-time delivery rate",
+      "example": 0.91
+    },
+    "quality_defect_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "example": 0.02
+    },
+    "risk_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "AI-derived supply disruption risk score. 100 = no risk. Extension field from UC-02.",
+      "example": 74
+    },
+    "disruption_alert_active": {
+      "type": "boolean",
+      "description": "True if an active disruption alert is flagged for this supplier",
+      "example": false
+    },
+    "disruption_alert_description": { "type": "string", "example": null },
+    "is_alternative_supplier": {
+      "type": "boolean",
+      "description": "True if this supplier is qualified as an alternative (secondary) source",
+      "example": false
+    },
+    "price_premium_pct": {
+      "type": "number",
+      "description": "Estimated price premium vs. primary supplier (for alternative suppliers)",
+      "example": null
+    }
+  },
+  "_example": {
+    "supplier_id": "SUPP-AUTOPART-01",
+    "name": "AutoPart Distribution Inc.",
+    "status": "ACTIVE",
+    "country": "US",
+    "region": "MIDWEST",
+    "commodity_classes": ["BRAKE-COMPONENTS", "SUSPENSION", "FILTERS"],
+    "standard_lead_time_days": 14,
+    "current_lead_time_days": 21,
+    "on_time_delivery_rate": 0.91,
+    "quality_defect_rate": 0.02,
+    "risk_score": 74,
+    "disruption_alert_active": false,
+    "disruption_alert_description": null,
+    "is_alternative_supplier": false,
+    "price_premium_pct": null
+  }
+}
